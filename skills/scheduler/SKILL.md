@@ -39,9 +39,9 @@ must(s.Add("reminders", "0 9 * * *", func(ctx context.Context) error {
 go s.Run(ctx)
 ```
 
-Observer (metrics): `JobRun(name, outcome, d)` with outcome
-`ok|error|panic|skipped_overlap|skipped_lock` → counter `jobs_total{job,outcome}`,
-histogram `job_duration_seconds{job}`.
+Observer (metrics): `scheduler.Config{Observer: metrics.NewJobs(reg)}` (ai-sdk-metrics) →
+`jobs_total{job,outcome}` (`ok|error|panic|skipped_overlap|skipped_lock`), `job_duration_seconds{job}`,
+shown by the shared Grafana dashboard.
 
 A Locker over PostgreSQL (lease = session advisory lock on a dedicated connection, or
 a row with `locked_until`): `TryLock(ctx, key, ttl) (release func(), ok bool, err error)`.
